@@ -146,3 +146,18 @@ def test_module_entry_point(tmp_path):
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
     r = subprocess.run([sys.executable, "-m", "rag", "--help"], cwd=ROOT, capture_output=True, text=True, env=env)
     assert r.returncode == 0 and "ingest" in r.stdout and "evaluate" in r.stdout
+
+
+def test_unreachable_ollama_gives_friendly_error(indexed, monkeypatch, capsys):
+    # Regression: the streaming generate call raises httpx.ConnectError (not ConnectionError),
+    # which used to escape as a traceback.
+    import httpx
+
+    class DownLLM:
+        def invoke(self, prompt):
+            raise httpx.ConnectError("[Errno 111] Connection refused")
+
+    monkeypatch.setattr(pipeline, "make_llm", lambda *a, **k: DownLLM())
+    assert query_data.main(["--min-score", "0.1", "What is the calibration code for the wind sensor?"]) == 3
+    err = capsys.readouterr().err
+    assert "cannot reach Ollama" in err and "ollama serve" in err

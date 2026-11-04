@@ -126,7 +126,9 @@ def main(argv: list[str] | None = None) -> int:
     except (EmbedderMismatchError, IndexNotFoundError, FileNotFoundError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    except ConnectionError as exc:
+    except Exception as exc:
+        if not _is_connection_error(exc):
+            raise
         embed_model = settings.embedder.split(":", 1)[-1]
         print(
             f"error: cannot reach Ollama at {settings.ollama_base_url} ({exc}). Start it with `ollama serve` and "
@@ -134,6 +136,18 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 3
+
+
+def _is_connection_error(exc: BaseException) -> bool:
+    """The ollama client raises ConnectionError for some calls but lets httpx errors escape from
+    streaming generation."""
+    try:
+        import httpx
+
+        kinds: tuple[type[BaseException], ...] = (ConnectionError, httpx.ConnectError, httpx.ConnectTimeout)
+    except ImportError:  # pragma: no cover - httpx comes with the ollama client
+        kinds = (ConnectionError,)
+    return isinstance(exc, kinds)
 
 
 if __name__ == "__main__":
