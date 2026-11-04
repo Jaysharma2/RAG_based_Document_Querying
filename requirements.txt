@@ -1,10 +1,10 @@
-langchain==0.2.2
-langchain-community==0.2.3
-# langchain-openai==0.1.8 # For embeddings
-# openai==1.31.1 # For embeddings
-chromadb==0.5.0 # Vector storage
-tiktoken==0.7.0  # For embeddings 
-pypdf
-chromadb # Vector storage for embeddings
-pytest
-boto3
+# Runtime dependencies, pinned to the versions the test suite was run with (see README > Requirements).
+# The original pins (langchain==0.2.2, langchain-community==0.2.3, chromadb==0.5.0, tiktoken==0.7.0)
+# have no installable wheels for Python 3.14; langchain / langchain-community / tiktoken / boto3 are
+# no longer used.
+chromadb==1.0.8                 # vector store (oldest release installable on Python 3.14)
+langchain-core==1.7.4           # >= 1.2.5 required: CVE-2025-68664 affects < 0.3.81 and 1.0.0-1.2.4
+langchain-text-splitters==1.1.3 # RecursiveCharacterTextSplitter (was imported but missing)
+langchain-ollama==1.1.0         # OllamaEmbeddings / OllamaLLM (replaces deprecated langchain_community classes)
+pypdf==6.21.4                   # PDF text extraction
+rank-bm25==0.2.2                # BM25 for optional hybrid retrieval
