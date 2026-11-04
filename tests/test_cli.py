@@ -161,3 +161,4 @@ def test_unreachable_ollama_gives_friendly_error(indexed, monkeypatch, capsys):
     assert query_data.main(["--min-score", "0.1", "What is the calibration code for the wind sensor?"]) == 3
     err = capsys.readouterr().err
     assert "cannot reach Ollama" in err and "ollama serve" in err
+    assert "`ollama pull llama3.1`" in err and "ollama pull 512" not in err  # hashing embedder needs no pull

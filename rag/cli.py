@@ -129,10 +129,14 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         if not _is_connection_error(exc):
             raise
-        embed_model = settings.embedder.split(":", 1)[-1]
+        models = [settings.llm_model]
+        provider, _, embed_model = settings.embedder.partition(":")
+        if provider == "ollama" and embed_model:
+            models.insert(0, embed_model)
+        pulls = " and ".join(f"`ollama pull {m}`" for m in models)
         print(
-            f"error: cannot reach Ollama at {settings.ollama_base_url} ({exc}). Start it with `ollama serve` and "
-            f"pull the models: `ollama pull {embed_model}` and `ollama pull {settings.llm_model}`.",
+            f"error: cannot reach Ollama at {settings.ollama_base_url} ({exc}). "
+            f"Start it with `ollama serve` and pull the models: {pulls}.",
             file=sys.stderr,
         )
         return 3
