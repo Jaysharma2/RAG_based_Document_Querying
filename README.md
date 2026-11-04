@@ -154,6 +154,7 @@ citations), `chunk_index`, `content_hash`, `source_hash` and `chunking`.
   ```python
   from rag import pipeline
   from rag.config import Settings
+
   answer = pipeline.query(Settings.from_env(), "question", reranker=my_cross_encoder_reranker)
   ```
 * **Prompt** ([`rag/generate.py`](rag/generate.py)): passages are numbered and labelled with file and 1-based
