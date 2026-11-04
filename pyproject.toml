@@ -1,0 +1,20 @@
+# Tool configuration only. Dependencies are pinned in requirements.txt / requirements-dev.txt.
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+filterwarnings = [
+    # third-party noise: langsmith on Python 3.14, chromadb 1.0.x about collections created without an
+    # embedding function (this project always passes vectors explicitly)
+    "ignore::DeprecationWarning:langsmith.*",
+    "ignore:legacy embedding function config:DeprecationWarning",
+]
+markers = ["integration: needs a running Ollama server with the models pulled (skipped otherwise)"]
