@@ -1,0 +1,18 @@
+{"id": "q01", "question": "How many seed tokens does each player start with in Lanternfall?", "relevant": ["lanternfall_rules.md"], "reference_answer": "12 seed tokens"}
+{"id": "q02", "question": "What bonus does the longest continuous river route earn?", "relevant": ["lanternfall_rules.md"], "reference_answer": "7 points"}
+{"id": "q03", "question": "When does a game of Lanternfall end?", "relevant": ["lanternfall_rules.md"], "reference_answer": "Immediately when the lantern deck runs out"}
+{"id": "q04", "question": "How many hours per week must cooperative members work?", "relevant": ["orchard_cooperative_handbook.txt"], "reference_answer": "6 hours per week during the growing season"}
+{"id": "q05", "question": "How much is the yearly fee to join the orchard cooperative?", "relevant": ["orchard_cooperative_handbook.txt"], "reference_answer": "40 credits"}
+{"id": "q06", "question": "At what time does the ferry leave Port Aldwyn in the evening?", "relevant": ["starlight_ferry_schedule.md"], "reference_answer": "18:40"}
+{"id": "q07", "question": "How long is the crossing to Marrow Island?", "relevant": ["starlight_ferry_schedule.md"], "reference_answer": "95 minutes"}
+{"id": "q08", "question": "Can I bring my bike on the boat, and does it cost extra?", "relevant": ["starlight_ferry_schedule.md"], "reference_answer": "Yes, bicycles are carried free of charge"}
+{"id": "q09", "question": "How hot is the glassworks furnace?", "relevant": ["glassworks_safety.txt"], "reference_answer": "1180 degrees Celsius"}
+{"id": "q10", "question": "How long does the annealing oven take to cool the glass?", "relevant": ["glassworks_safety.txt"], "reference_answer": "14 hours"}
+{"id": "q11", "question": "What is the late fee at the library?", "relevant": ["moss_library_policy.md"], "reference_answer": "2 copper coins per day for each overdue item"}
+{"id": "q12", "question": "How many books can I borrow at once?", "relevant": ["moss_library_policy.md"], "reference_answer": "At most 8 items"}
+{"id": "q13", "question": "What is the calibration code for the wind sensor?", "relevant": ["beacon_tower_manual.pdf#page=2"], "reference_answer": "BX-77"}
+{"id": "q14", "question": "How often should the lamp filter be replaced?", "relevant": ["beacon_tower_manual.pdf#page=2"], "reference_answer": "Every 400 operating hours"}
+{"id": "q15", "question": "How far away can the beacon light be seen?", "relevant": ["beacon_tower_manual.pdf#page=1"], "reference_answer": "22 nautical miles"}
+{"id": "u01", "question": "What is the capital of Australia?", "relevant": [], "answerable": false}
+{"id": "u02", "question": "Who painted the ceiling of the Sistine Chapel?", "relevant": [], "answerable": false}
+{"id": "u03", "question": "What is the airspeed of a migrating swallow?", "relevant": [], "answerable": false}
