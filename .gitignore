@@ -1,0 +1,19 @@
+# Environments
+.venv/
+venv/
+.env
+
+# Python / tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Private documents and the vector index built from them: NEVER commit these.
+# (Use examples/synthetic_corpus/ for anything that must be versioned.)
+data/
+chroma/
+*.sqlite3
