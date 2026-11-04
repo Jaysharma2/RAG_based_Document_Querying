@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 427 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+72 740 Td
+(Beacon Tower Mk II - Operator Manual) Tj T*
+(Fictional device; synthetic test document for this repository.) Tj T*
+() Tj T*
+(Overview) Tj T*
+(The Beacon Tower Mk II is a solar powered harbour lamp. Its rotating lens) Tj T*
+(completes one turn every 8 seconds and the light is visible for 22 nautical miles.) Tj T*
+(The tower is controlled from the keeper panel at the base of the stairs.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 359 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+72 740 Td
+(Maintenance) Tj T*
+(Replace the lamp filter every 400 operating hours.) Tj T*
+(Calibrate the wind sensor once a month; the calibration code is BX-77.) Tj T*
+(If the main supply fails, the emergency battery keeps the lamp running for 36 hours.) Tj T*
+(Grease the lens bearing with marine grease after every storm season.) Tj T*
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000344 00000 n 
+0000000822 00000 n 
+0000000948 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1358
+%%EOF
