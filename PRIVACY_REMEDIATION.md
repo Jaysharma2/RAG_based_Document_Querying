@@ -24,8 +24,10 @@ data lives only in `examples/synthetic_corpus/` and is synthetic.
 
 ## 2. Before you start (checklist)
 
-1. Decide which branches you want to keep. The working branch `improve/rag-v2` is based on the
-   current `master`; see step 6 for how to carry it over the rewrite.
+1. Decide which branches you want to keep. The v2 work now sits on the local `master` (15 commits on
+   top of the old tip `746e4a2`, **not pushed**). The local branch `old-work` points at `746e4a2` and
+   therefore carries the history that contains the file to purge — **never push `old-work`** unless it
+   has been rewritten. See step 6 for how to carry `master` over the rewrite.
 2. Check for open pull requests and forks (they keep the old commits; see section 5):
    ```bash
    gh pr list --repo Jaysharma2/RAG_based_Document_Querying --state all
@@ -107,24 +109,25 @@ and in cached views until GitHub garbage-collects them.
      clean up any pull-request refs and forks that still reference them.
 3. After Support confirms, check that the old commit URL above returns 404.
 
-## 6. Afterwards: local clones and the `improve/rag-v2` branch
+## 6. Afterwards: local clones, `master` and `old-work`
 
 * Every existing clone (including this working copy) still contains the old objects. Delete old
   clones and re-clone, or at least never push from them again: a plain `git push` from an old clone
   can re-introduce the purged history.
-* If `improve/rag-v2` was **not** pushed before the purge, transplant it onto the rewritten master
-  (its commits do not touch the purged paths, so this should apply cleanly):
+* If the local `master` (with the v2 commits) was **not** pushed before the purge, transplant its new
+  commits onto the rewritten remote master (they do not touch the purged paths, so this should apply
+  cleanly), and re-create `old-work` from the rewritten history:
   ```bash
   cd /path/to/RAG_based_Document_Querying          # this working copy
   git fetch origin
-  git rebase --onto origin/master 746e4a2 improve/rag-v2   # 746e4a2 = old master tip
-  # then delete the old local master, re-create it from origin/master, and expire old objects:
-  git branch -f master origin/master
+  git rebase --onto origin/master 746e4a2 master    # 746e4a2 = old master tip (= old-work)
+  git branch -f old-work origin/master              # old-work = rewritten old tip, no purged file
   git reflog expire --expire=now --all && git gc --prune=now
   git log --all --oneline -- data/ML_CV_DL.pdf chroma/     # must print nothing
   ```
-* If `improve/rag-v2` **was** pushed before the purge, the mirror rewrite in step 3 already rewrote
-  it; simply re-clone.
+* If `master` **was** pushed before the purge, the mirror rewrite in step 3 already rewrote it;
+  simply re-clone (and re-create `old-work` from the rewritten commit that corresponds to `746e4a2`
+  if you still want that branch).
 
 ## 7. Option B: BFG Repo-Cleaner (alternative)
 
